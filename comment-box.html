@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Box</title>
+    <style>
+        .comment {
+            border: 2px solid blue;
+            background-color: lightblue;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>My Awesome comment box, Write what in your mind !!</h1>
+    <section>
+        <h3>All comments here</h3>
+        <div id="comments-container">
+            <p class="comment">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus at ipsa deleniti
+                officiis neque, ratione fuga nihil architecto est maxime! Lorem, ipsum dolor sit amet consectetur
+                adipisicing elit. Enim sapiente assumenda doloribus vitae delectus quasi quidem culpa quos rerum
+                consequatur? Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis, quam laboriosam. Voluptas
+                error dolores maxime, ullam asperiores, sunt dolor, porro corrupti doloremque dolorem eius in dolore
+                voluptate officiis veritatis culpa.</p>
+
+            <p class="comment">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus at ipsa deleniti
+                officiis neque, ratione fuga nihil architecto est maxime! Lorem, ipsum dolor sit amet consectetur
+                adipisicing elit. Enim sapiente assumenda doloribus vitae delectus quasi quidem culpa quos rerum
+                consequatur? Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis, quam laboriosam. Voluptas
+                error dolores maxime, ullam asperiores, sunt dolor, porro corrupti doloremque dolorem eius in dolore
+                voluptate officiis veritatis culpa.</p>
+
+            <p class="comment">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus at ipsa deleniti
+                officiis neque, ratione fuga nihil architecto est maxime! Lorem, ipsum dolor sit amet consectetur
+                adipisicing elit. Enim sapiente assumenda doloribus vitae delectus quasi quidem culpa quos rerum
+                consequatur? Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis, quam laboriosam. Voluptas
+                error dolores maxime, ullam asperiores, sunt dolor, porro corrupti doloremque dolorem eius in dolore
+                voluptate officiis veritatis culpa.</p>
+
+
+
+        </div>
+        <!-- <form> -->
+        <textarea id="comment-text-box" name="" id="" cols="60" rows="5"></textarea>
+        <br>
+        <button id="btn-post-comment">Post Comment</button>
+        <!-- </form> -->
+    </section>
+    <script>
+        // step --1 : set an event handler to the button 
+        document.getElementById('btn-post-comment')
+            .addEventListener('click', function () {
+
+                // step -2 get the text written in the comment text area 
+                const commentTextBox = document.getElementById('comment-text-box')
+                // console.log(commentTextBox)
+                const newComment = commentTextBox.value
+
+                // step -3 get the parent node where to publish comment 
+                const commentsContainer = document.getElementById('comments-container')
+
+
+                // step -4 : create a comment p and set the inner Text
+                const commentElement = document.createElement('p');
+                commentElement.classList.add('comment')
+                commentElement.innerText = newComment;
+                // step - 5 append the new p tag to the parent node 
+                commentsContainer.appendChild(commentElement);
+                commentTextBox.value = '';
+            })
+    </script>
+</body>
+
+</html>
